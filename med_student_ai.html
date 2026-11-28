@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MED STUDENT AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding-bottom: 84px;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #ffffff;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .header span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .page {
+      display: none;
+      padding: 14px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .page.active {
+      display: block;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #1e3a8a;
+    }
+    .card p {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .disclaimer {
+      font-size: 11.5px;
+      color: #475569;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .btn-primary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+    .btn-secondary {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    /* Bosh menyu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .menu-tile {
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .menu-tile:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+    .menu-tile .m-ico {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .menu-tile .m-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .menu-tile .m-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    /* Ro'yxat va kartochkalar */
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .item-box {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .item-tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .item-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0284c7;
+      margin-top: 3px;
+    }
+    .item-desc {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.42;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .empty-msg {
+      font-size: 13px;
+      color: #64748b;
+      text-align: center;
+      padding: 12px 0;
+    }
+    /* Pastki 5 ta navigatsiya */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 10;
+    }
+    .nav button {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      width: 20%;
+    }
+    .nav button .icon {
+      font-size: 18px;
+    }
+    .nav button.active {
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    MED STUDENT AI
+    <span>Tibbiyot va farmatsiya talabalari • Bepul universal yordamchi</span>
+  </div>
+
+  <!-- 1. BOSH SAHIFA -->
+  <div id="home" class="page active">
+    <div class="card">
+      <span class="badge">YOUR MEDICAL STUDY ASSISTANT</span>
+      <h3>Xush kelibsiz, bo‘lajak shifokor! 🩺</h3>
+      <p>Tibbiyot va farmatsiya talabalari uchun o‘qish, tibbiy bilim, hujjatlar va kundalik vositalar bir joyda.</p>
+      <div class="menu-grid">
+        <button class="menu-tile" onclick="tabById('fanlar')">
+          <span class="m-ico">🧠</span>
+          <div class="m-title">Tibbiy fanlar</div>
+          <div class="m-sub">12 fan • Mavzu va test</div>
+        </button>
+        <button class="menu-tile" onclick="tabById('anatomiya')">
+          <span class="m-ico">🦴</span>
+          <div class="m-title">Anatomiya markazi</div>
+          <div class="m-sub">Skelet, organlar, 12 juft nerv</div>
+        </button>
+        <button class="menu-tile" onclick="tabById('lugat')">
+          <span class="m-ico">💊</span>
+          <div class="m-title">Tibbiy lug‘at</div>
+          <div class="m-sub">Lotin, yunon, qisqartma</div>
+        </button>
+        <button class="menu-tile" onclick="tabById('ai')">
+          <span class="m-ico">🔬</span>
+          <div class="m-title">Tibbiy AI & O‘qish</div>
+          <div class="m-sub">Tushuntirish, konspekt, reja</div>
+        </button>
+        <button class="menu-tile" onclick="tabById('laboratoriya')">
+          <span class="m-ico">🧪</span>
+          <div class="m-title">Laboratoriya & Hujjat</div>
+          <div class="m-sub">Formulalar, birikmalar, PDF</div>
+        </button>
+        <button class="menu-tile" onclick="tabById('vositalar')">
+          <span class="m-ico">🛠</span>
+          <div class="m-title">Test & Vositalar</div>
+          <div class="m-sub">Viktorina, foiz, taymer</div>
+        </button>
+      </div>
+      <div class="disclaimer">
+        Eslatma: ilovadagi klinik, laboratoriya va dori ma’lumotlari faqat o‘quv va ta’lim maqsadida beriladi, mustaqil tashxis yoki davolash o‘rnini bosmaydi.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. FANLAR & ANATOMIYA -->
+  <div id="fanlar" class="page">
+    <div class="card">
+      <h3>🧠 Tibbiy fanlar (12 ta asosiy fan)</h3>
+      <p>Fanlardan birini tanlang — mavzu, nazariy tushuntirish va o‘quv vazifasini ko‘ring.</p>
+      <div class="chips" id="fanChips"></div>
+      <div id="fanDetail"></div>
+    </div>
+
+    <div class="card" id="anatomiya">
+      <h3>🦴 Anatomiya markazi</h3>
+      <p>Skelet, bosh suyaklari, mushaklar, ichki organlar, yurak-qon tomir, nerv tizimi va 12 juft nerv bo‘yicha ma’lumotnoma.</p>
+      <label for="anatSearch">Anatomik tuzilma qidirish</label>
+      <input type="text" id="anatSearch" oninput="anatChizish()" placeholder="Masalan: skelet, nervus, yurak, suyak..." />
+      <div id="anatList" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- 3. TIBBIY LUG'AT -->
+  <div id="lugat" class="page">
+    <div class="card">
+      <h3>💊 Tibbiy lug‘at va terminlar</h3>
+      <p>Lotincha, yunoncha, anatomik atamalar, kasallik va tibbiy qisqartmalar bo‘yicha qidiring.</p>
+      <label for="lugatTur">Yo‘nalish bo‘yicha filtrlash</label>
+      <select id="lugatTur" onchange="lugatChizish()">
+        <option value="Barchasi">Barchasi</option>
+        <option value="Lotincha">Lotincha–o‘zbekcha</option>
+        <option value="Yunoncha">Yunoncha–o‘zbekcha</option>
+        <option value="Qisqartma">Tibbiy qisqartma</option>
+        <option value="Klinika">Klinika / Patologiya</option>
+      </select>
+      <label for="lugatQidiruv">Atama qidirish</label>
+      <input type="text" id="lugatQidiruv" oninput="lugatChizish()" placeholder="Masalan: Cor, Hepar, ECG, nephro..." />
+      <div id="lugatNatija" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. AI YORDAMCHI, O'QISH, LABORATORIYA & HUJJAT -->
+  <div id="ai" class="page">
+    <div class="card">
+      <h3>🔬 Tibbiy AI o‘quv yordamchisi & Referat/Konspekt</h3>
+      <p>Mavzuni kiriting — ilova uni o‘quv rejasi, konspekt tuzilmasi va tushuntirish shaklida tayyorlab beradi.</p>
+      <label for="aiTur">Rejimni tanlang</label>
+      <select id="aiTur">
+        <option value="tushuntirish">Mavzuni sodda tushuntirish</option>
+        <option value="konspekt">Konspekt va referat rejasi</option>
+        <option value="klinika">Klinik vaziyat o‘quv mashqi</option>
+      </select>
+      <label for="aiMavzu">Tibbiy mavzu yoki savol</label>
+      <input type="text" id="aiMavzu" placeholder="Masalan: Yurak o‘tkazuvchi sistemasi yoki Glikoliz" />
+      <button class="btn-primary" onclick="aiJavobYarat()">O‘quv matnini shakllantirish</button>
+      <div id="aiNatija" style="margin-top: 10px;"></div>
+    </div>
+
+    <div class="card" id="laboratoriya">
+      <h3>🧪 Tibbiy laboratoriya, formulalar va 📄 Hujjatlar</h3>
+      <p>Biokimyo/kimyo formulalari, o‘lchov birliklari va konspektni tayyor matn/hujjat sifatida olish.</p>
+      <label for="labQidiruv">Formula yoki laboratoriya atamasi</label>
+      <input type="text" id="labQidiruv" oninput="labChizish()" placeholder="Masalan: C6H12O6, mol/L, pH, mikroskop..." />
+      <div id="labList" style="margin-top: 10px;"></div>
+
+      <label for="hujjatSarlavha">📄 Konspekt / Hujjat sarlavhasi (PDF / Word / TXT tayyorlash)</label>
+      <input type="text" id="hujjatSarlavha" placeholder="Masalan: Anatomiya — Osteologiya konspekti" />
+      <textarea id="hujjatMatn" placeholder="Konspekt yoki ma’ruza matnini yozing..."></textarea>
+      <button class="btn-primary" onclick="konspektSaqla()">Konspektni saqlash va ko‘rish</button>
+      <div id="saqlanganKonspektlar" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. TESTLAR & SHAXSIY VOSITALAR -->
+  <div id="vositalar" class="page">
+    <div class="card">
+      <h3>🧠 Bilimni mustahkamlash — Test va kunlik viktorina</h3>
+      <div id="testBlok"></div>
+    </div>
+
+    <div class="card">
+      <h3>🛠 Talabaning shaxsiy vositalari</h3>
+      <p>Foiz hisoblagich, tezkor eslatma va vaqt taymeri.</p>
+      <div class="row-2">
+        <div>
+          <label for="foizQism">Qism (masalan: 18)</label>
+          <input type="number" id="foizQism" placeholder="18" />
+        </div>
+        <div>
+          <label for="foizJami">Jami (masalan: 20)</label>
+          <input type="number" id="foizJami" placeholder="20" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="foizHisobla()">Foizni hisoblash</button>
+      <div id="foizNatija" class="item-desc" style="margin-top: 6px;"></div>
+
+      <label for="eslatmaMatn">Eslatma qo‘shish</label>
+      <input type="text" id="eslatmaMatn" placeholder="Masalan: Biokimyo kollokviumiga tayyorlanish" />
+      <button class="btn-primary" onclick="eslatmaQosh()">Eslatmani saqlash</button>
+      <div id="eslatmalarRoyxati" style="margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- PASTKI 5 TA NAVIGATSIYA -->
+  <div class="nav">
+    <button class="active" onclick="och('home', this)">
+      <span class="icon">🏠</span>
+      <span>Bosh sahifa</span>
+    </button>
+    <button onclick="och('fanlar', this)">
+      <span class="icon">🧠</span>
+      <span>Fanlar</span>
+    </button>
+    <button onclick="och('lugat', this)">
+      <span class="icon">💊</span>
+      <span>Lug‘at</span>
+    </button>
+    <button onclick="och('ai', this)">
+      <span class="icon">🔬</span>
+      <span>AI & Hujjat</span>
+    </button>
+    <button onclick="och('vositalar', this)">
+      <span class="icon">🛠</span>
+      <span>Test/Vosit</span>
+    </button>
+  </div>
+
+  <script>
+    const FANLAR = [
+      { nom: "Odam anatomiyasi", mavzu: "Suyaklar, bo‘g‘imlar va ichki a’zolar topografiyasi", izoh: "Inson tanasining makroskopik tuzilishi va lotincha anatomik nomenklatura (Nomina Anatomica) o‘rganiladi." },
+      { nom: "Gistologiya", mavzu: "Epiteliy, biriktiruvchi, mushak va nerv to‘qimalari", izoh: "To‘qimalar va a’zolarning mikroskopik tuzilishi hamda gistologik preparatlar tahlili." },
+      { nom: "Normal fiziologiya", mavzu: "Qo‘zg‘aluvchan to‘qimalar va gumoral boshqaruv", izoh: "Sog‘lom organizm tizimlarining ishlash mexanizmlari va gomeostaz qonuniyatlari." },
+      { nom: "Biokimyo", mavzu: "Uglevodlar, oqsillar, lipidlar va fermentlar almashinuvi", izoh: "Hujayradagi biokimyoviy reaksiyalar, ATP hosil bo‘lishi va metabolik yo‘llar." },
+      { nom: "Tibbiy biologiya", mavzu: "Genetika, hujayra sikli va parazitologiya asoslari", izoh: "Irsiyat qonuniyatlari, mutatsiyalar va tibbiy ahamiyatga ega organizmlar." },
+      { nom: "Tibbiy kimyo", mavzu: "Bufer tizimlar, eritmalar va kompleksonometriya", izoh: "Biologik muhitdagi kimyoviy muvozanat va eritmalar konsentratsiyasi hisoblari." },
+      { nom: "Tibbiy fizika", mavzu: "Biofizik jarayonlar, akustika va optika", izoh: "Yorug‘lik, tovush, elektr va nurlanishning biologik to‘qimalarga ta’siri." },
+      { nom: "Mikrobiologiya", mavzu: "Bakteriyalar, viruslar va zamburug‘lar tasnifi", izoh: "Patogen mikroorganizmlarning morfologiyasi, kultural xossalari va diagnostika usullari." },
+      { nom: "Patologiya", mavzu: "Alteratsiya, yallig‘lanish, giperplaziya va o‘smalar", izoh: "Kasallik jarayonlarining rivojlanish bosqichlari (patogenez) va morfologik o‘zgarishlari." },
+      { nom: "Farmakologiya", mavzu: "Farmakokinetika, farmakodinamika va dori guruhlari", izoh: "Dori vositalarining organizmda so‘rilishi, ta’sir mexanizmi va nojo‘ya ta’sirlari (faqat o‘quv maqsadida)." },
+      { nom: "Pediatriya", mavzu: "Bolalar o‘sishi, rivojlanishi va yosh xususiyatlari", izoh: "Chaqaloqlar va bolalar organizmining anatomik-fiziologik o‘ziga xosliklari." },
+      { nom: "Terapiya", mavzu: "Ichki kasalliklar propedevtikasi va simptomlar tahlili", izoh: "Bemorlarni so‘rash, fizik tekshiruv usullari va sindromlar haqida nazariy bilimlar." }
+    ];
+
+    const ANATOMIYA = [
+      { nom: "Skeleton humanum (Inson skeleti)", tur: "Suyaklar", izoh: "O‘rta o‘q skeleti (bosh, umurtqa pog‘onasi, ko‘krak qafasi) va qo‘shimcha skelet (yelka/chanoq kamari, qo‘l-oyoq suyaklari)." },
+      { nom: "Ossa cranii (Bosh suyaklari)", tur: "Bosh suyaklari", izoh: "Neyrokranium (peshona, tepa, ensa, ponasimon, g‘alvirsimon, chakka suyaklari) va yuz skeleti suyaklari." },
+      { nom: "Systema musculare (Mushaklar tizimi)", tur: "Mushaklar", izoh: "Skelet mushaklari harakatni ta’minlaydi; mimik, chaynash, diafragma va oyoq-qo‘l mushaklariga bo‘linadi." },
+      { nom: "Organa interna (Ichki organlar)", tur: "Ichki organlar", izoh: "Hazm, nafas va siydik-tanosil a’zolari — ko‘krak va qorin bo‘shlig‘ida joylashgan hayotiy tuzilmalar." },
+      { nom: "Cor et vasa sanguinea (Yurak va qon tomirlari)", tur: "Yurak-qon tomir", izoh: "To‘rt kamerali yurak, katta va kichik qon aylanish doiralari, arteriya, kapillyar va venalar tizimi." },
+      { nom: "Systema nervosum (Nerv tizimi)", tur: "Nerv tizimi", izoh: "Markaziy (bosh va orqa miya) hamda periferik nerv tizimiga bo‘linadi." },
+      { nom: "Nervi craniales (12 juft bosh miya nervi)", tur: "12 juft nerv", izoh: "I Olfactorius, II Opticus, III Oculomotorius, IV Trochlearis, V Trigeminus, VI Abducens, VII Facialis, VIII Vestibulocochlearis, IX Glossopharyngeus, X Vagus, XI Accessorius, XII Hypoglossus." }
+    ];
+
+    const LUGAT = [
+      { latin: "Cor (cordis)", uz: "Yurak", tur: "Lotincha", izoh: "Qon aylanish tizimining markaziy mushak a’zosi." },
+      { latin: "Hepar (hepatis)", uz: "Jigar", tur: "Lotincha", izoh: "Moddalar almashinuvi va detoksikatsiyada qatnashuvchi eng yirik bez." },
+      { latin: "Ren (renis)", uz: "Buyrak", tur: "Lotincha", izoh: "Qonni filtrlaydigan va siydik ajratuvchi juft organ." },
+      { latin: "Nephros / Nephron", uz: "Buyrak / Nefron", tur: "Yunoncha", izoh: "Yunoncha ‘nephros’ — buyrak; nefron buyrakning strukturaviy-funksional birligi." },
+      { latin: "Cephalalgia", uz: "Bosh og‘rig‘i", tur: "Yunoncha", izoh: "Yunoncha ‘kephale’ (bosh) va ‘algos’ (og‘riq) so‘zlaridan." },
+      { latin: "ECG / EKG", uz: "Elektrokardiogramma", tur: "Qisqartma", izoh: "Yurak elektr faolligini qayd etish usulining qisqartmasi." },
+      { latin: "CNS / MNT", uz: "Markaziy nerv tizimi", tur: "Qisqartma", izoh: "Central Nervous System — bosh miya va orqa miya." },
+      { latin: "Inflammatio", uz: "Yallig‘lanish", tur: "Klinika", izoh: "To‘qimalarning shikastlanishga javob reaksiyasi (rubor, tumor, calor, dolor, functio laesa)." }
+    ];
+
+    const LAB_MAUMOT = [
+      { nom: "C6H12O6 (Glyukoza)", tur: "Biokimyo", izoh: "Geksoza monosaxarid; hujayra energetik almashinuvining asosiy manbalaridan biri." },
+      { nom: "mol/L (molyar konsentratsiya)", tur: "O‘lchov birligi", izoh: "1 litr eritmada erigan modda miqdori (mol hisobida)." },
+      { nom: "pH (vodorod ko‘rsatkichi)", tur: "Laboratoriya", izoh: "Muhitning kislotali yoki ishqoriylik darajasini ko‘rsatuvchi ko‘rsatkich." },
+      { nom: "Mikroskopiya", tur: "Laboratoriya", izoh: "Mayda obyektlarni (hujayra, to‘qima, mikroorganizm) linzalar yordamida kattalashtirib o‘rganish." }
+    ];
+
+    const TESTLAR = [
+      {
+        savol: "Lotincha ‘Hepar’ atamasi qaysi a’zoni bildiradi?",
+        variantlar: ["Yurak", "Jigar", "O‘pka", "Buyrak"],
+        togri: 1
+      },
+      {
+        savol: "Bosh miyadan nechta juft kranial nerv chiqadi?",
+        variantlar: ["8 juft", "10 juft", "12 juft", "14 juft"],
+        togri: 2
+      },
+      {
+        savol: "Gistologiya fani nimani o‘rganadi?",
+        variantlar: ["To‘qimalarning mikroskopik tuzilishini", "Dori narxlarini", "Rentgen apparatlarini", "Faqat suyak uzunligini"],
+        togri: 0
+      }
+    ];
+
+    let tanlanganFan = 0;
+    let testIndex = 0;
+    let ball = 0;
+
+    function och(sahifaId, tugma) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(sahifaId).classList.add('active');
+      if (tugma) tugma.classList.add('active');
+    }
+
+    function tabById(sahifaId) {
+      const map = { fanlar: 1, lugat: 2, ai: 3, vositalar: 4 };
+      const btns = document.querySelectorAll('.nav button');
+      och(sahifaId, btns[map[sahifaId] || 0]);
+    }
+
+    function fanlarChizish() {
+      const chips = document.getElementById('fanChips');
+      chips.innerHTML = FANLAR.map((f, idx) => `
+        <button class="btn-secondary ${idx === tanlanganFan ? 'active' : ''}" onclick="fanTanla(${idx})">${f.nom}</button>
+      `).join('');
+
+      const f = FANLAR[tanlanganFan];
+      document.getElementById('fanDetail').innerHTML = `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="item-title">${f.nom}</div>
+            <span class="item-tag">O‘quv moduli</span>
+          </div>
+          <div class="item-sub">Asosiy mavzu: ${f.mavzu}</div>
+          <div class="item-desc">${f.izoh}</div>
+        </div>
+      `;
+    }
+
+    function fanTanla(idx) {
+      tanlanganFan = idx;
+      fanlarChizish();
+    }
+
+    function anatChizish() {
+      const q = (document.getElementById('anatSearch')?.value || '').trim().toLowerCase();
+      const list = document.getElementById('anatList');
+      const items = ANATOMIYA.filter(a => a.nom.toLowerCase().includes(q) || a.tur.toLowerCase().includes(q) || a.izoh.toLowerCase().includes(q));
+      list.innerHTML = items.length ? items.map(a => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="item-title">${a.nom}</div>
+            <span class="item-tag">${a.tur}</span>
+          </div>
+          <div class="item-desc">${a.izoh}</div>
+        </div>
+      `).join('') : '<div class="empty-msg">Mos anatomik ma’lumot topilmadi.</div>';
+    }
+
+    function lugatChizish() {
+      const tur = document.getElementById('lugatTur')?.value || 'Barchasi';
+      const q = (document.getElementById('lugatQidiruv')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('lugatNatija');
+      const items = LUGAT.filter(item => {
+        const turMos = tur === 'Barchasi' || item.tur === tur;
+        const qMos = item.latin.toLowerCase().includes(q) || item.uz.toLowerCase().includes(q) || item.izoh.toLowerCase().includes(q);
+        return turMos && qMos;
+      });
+      box.innerHTML = items.length ? items.map(item => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="item-title">${item.latin} — ${item.uz}</div>
+            <span class="item-tag">${item.tur}</span>
+          </div>
+          <div class="item-desc">${item.izoh}</div>
+        </div>
+      `).join('') : '<div class="empty-msg">Atama topilmadi.</div>';
+    }
+
+    function aiJavobYarat() {
+      const tur = document.getElementById('aiTur').value;
+      const mavzu = (document.getElementById('aiMavzu').value || '').trim() || 'Umumiy tibbiy mavzu';
+      const natija = document.getElementById('aiNatija');
+
+      let matn = '';
+      if (tur === 'tushuntirish') {
+        matn = `<b>${mavzu}</b> bo‘yicha tushuntirish: avval tuzilma yoki jarayonning asosiy vazifasini aniqlang, so‘ng bosqichlarini ketma-ketlikda yodlang va lotincha/tibbiy atamalarini alohida yozib oling.`;
+      } else if (tur === 'konspekt') {
+        matn = `<b>${mavzu}</b> — konspekt va referat rejasi: 1) Kirish va ta’rif; 2) Tuzilishi / mexanizmi; 3) Boshqa tizimlar bilan bog‘liqligi; 4) O‘quv xulosasi va nazorat savollari.`;
+      } else {
+        matn = `<b>${mavzu}</b> — o‘quv klinik mashqi: mavzu bo‘yicha nazariy asosni takrorlang, tegishli anatomik sohani belgilang va o‘quv holatida qaysi ko‘rsatkichlar tekshirilishini tahlil qiling.`;
+      }
+
+      natija.innerHTML = `<div class="item-box"><div class="item-desc">${matn}</div></div>`;
+    }
+
+    function labChizish() {
+      const q = (document.getElementById('labQidiruv')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('labList');
+      const items = LAB_MAUMOT.filter(m => m.nom.toLowerCase().includes(q) || m.tur.toLowerCase().includes(q) || m.izoh.toLowerCase().includes(q));
+      box.innerHTML = items.length ? items.map(m => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="item-title">${m.nom}</div>
+            <span class="item-tag">${m.tur}</span>
+          </div>
+          <div class="item-desc">${m.izoh}</div>
+        </div>
+      `).join('') : '<div class="empty-msg">Ma’lumot topilmadi.</div>';
+    }
+
+    function konspektOl() {
+      try { return JSON.parse(localStorage.getItem('med_student_konspekt')) || []; } catch (e) { return []; }
+    }
+
+    function konspektSaqla() {
+      const sarlavha = (document.getElementById('hujjatSarlavha').value || '').trim();
+      const matn = (document.getElementById('hujjatMatn').value || '').trim();
+      if (!sarlavha && !matn) return;
+      const arr = konspektOl();
+      arr.unshift({ id: Date.now(), sarlavha: sarlavha || 'Konspekt', matn });
+      localStorage.setItem('med_student_konspekt', JSON.stringify(arr));
+      document.getElementById('hujjatSarlavha').value = '';
+      document.getElementById('hujjatMatn').value = '';
+      konspektChizish();
+    }
+
+    function konspektChizish() {
+      const box = document.getElementById('saqlanganKonspektlar');
+      const arr = konspektOl();
+      box.innerHTML = arr.length ? arr.map(k => `
+        <div class="item-box">
+          <div class="item-title">${k.sarlavha}</div>
+          <div class="item-desc">${k.matn}</div>
+        </div>
+      `).join('') : '<div class="empty-msg">Hali konspekt saqlanmagan.</div>';
+    }
+
+    function testChizish() {
+      const box = document.getElementById('testBlok');
+      if (testIndex >= TESTLAR.length) {
+        box.innerHTML = `
+          <div class="item-box">
+            <div class="item-title">Test yakunlandi!</div>
+            <div class="item-desc">Natijangiz: <b>${ball} / ${TESTLAR.length}</b> to‘g‘ri javob.</div>
+            <button class="btn-primary" onclick="testQayta()">Qayta ishlash</button>
+          </div>
+        `;
+        return;
+      }
+      const t = TESTLAR[testIndex];
+      box.innerHTML = `
+        <div class="item-sub">Savol ${testIndex + 1} / ${TESTLAR.length} • Ball: ${ball}</div>
+        <div class="item-title" style="margin-top: 4px;">${t.savol}</div>
+        ${t.variantlar.map((v, i) => `
+          <button class="opt-btn" onclick="javobTekshir(${i}, this)">${v}</button>
+        `).join('')}
+      `;
+    }
+
+    function javobTekshir(tanlov, btn) {
+      const t = TESTLAR[testIndex];
+      const btns = document.querySelectorAll('#testBlok .opt-btn');
+      btns.forEach(b => b.disabled = true);
+      if (tanlov === t.togri) {
+        ball++;
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        btns[t.togri].classList.add('correct');
+      }
+      setTimeout(() => {
+        testIndex++;
+        testChizish();
+      }, 750);
+    }
+
+    function testQayta() {
+      testIndex = 0;
+      ball = 0;
+      testChizish();
+    }
+
+    function foizHisobla() {
+      const qism = parseFloat(document.getElementById('foizQism').value);
+      const jami = parseFloat(document.getElementById('foizJami').value);
+      const out = document.getElementById('foizNatija');
+      if (!jami || isNaN(qism)) {
+        out.textContent = 'Iltimos, ikkala sonni ham kiriting.';
+        return;
+      }
+      out.textContent = `Natija: ${((qism / jami) * 100).toFixed(1)}%`;
+    }
+
+    function eslatmaOl() {
+      try { return JSON.parse(localStorage.getItem('med_student_eslatma')) || []; } catch (e) { return []; }
+    }
+
+    function eslatmaQosh() {
+      const m = (document.getElementById('eslatmaMatn').value || '').trim();
+      if (!m) return;
+      const arr = eslatmaOl();
+      arr.unshift(m);
+      localStorage.setItem('med_student_eslatma', JSON.stringify(arr));
+      document.getElementById('eslatmaMatn').value = '';
+      eslatmaChizish();
+    }
+
+    function eslatmaChizish() {
+      const arr = eslatmaOl();
+      document.getElementById('eslatmalarRoyxati').innerHTML = arr.length
+        ? arr.map(m => `<div class="item-box"><div class="item-desc">• ${m}</div></div>`).join('')
+        : '<div class="empty-msg">Eslatmalar yo‘q.</div>';
+    }
+
+    fanlarChizish();
+    anatChizish();
+    lugatChizish();
+    labChizish();
+    konspektChizish();
+    testChizish();
+    eslatmaChizish();
+  </script>
+
+</body>
+</html>
