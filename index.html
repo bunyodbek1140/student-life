@@ -5,52 +5,179 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Life</title>
   <style>
-    body {
-      font-family: system-ui, sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
-      background: #f4f7fb;
-      color: #0f172a;
+      padding: 0;
     }
-    .box {
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding-bottom: 75px;
+    }
+    /* Yuqori sarlavha */
+    .header {
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 18px 16px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .header span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    /* Sahifalar */
+    .page {
+      display: none;
+      padding: 16px;
       max-width: 600px;
       margin: 0 auto;
+    }
+    .page.active {
+      display: block;
+    }
+    .card {
       background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
       border: 1px solid #e2e8f0;
     }
-    button {
-      padding: 10px 14px;
-      border: none;
-      border-radius: 8px;
-      background: #1d4ed8;
-      color: #fff;
-      cursor: pointer;
-      margin-right: 8px;
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #1e3a8a;
     }
-    #natija {
-      margin-top: 16px;
-      padding: 12px;
-      background: #eff6ff;
-      border-radius: 8px;
+    .card p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.4;
+    }
+    /* Pastki 5 ta menyu */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+    }
+    .nav button {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      width: 20%;
+    }
+    .nav button .icon {
+      font-size: 18px;
+    }
+    .nav button.active {
+      color: #1d4ed8;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>Student Life — 1-dars</h2>
-    <p>Bo‘limni tanlang:</p>
-    <button onclick="ko‘rsat('Dars jadvali: Dushanba 09:00 — Anatomiya')">Jadval</button>
-    <button onclick="ko‘rsat('Tibbiy lug‘at: Cor — Yurak, Hepar — Jigar')">Lug‘at</button>
-    <button onclick="ko‘rsat('Test: Lotincha Ren qaysi organ? Javob: Buyrak')">Test</button>
-    <div id="natija">Tugmalardan birini bosing.</div>
+
+  <div class="header">
+    Student Life
+    <span>Tibbiyot talabalari platformasi</span>
   </div>
 
-  <script>
-    function ko‘rsat(matn) {
-      document.getElementById('natija').textContent = matn;
+  <!-- 1. BOSH SAHIFA -->
+  <div id="home" class="page active">
+    <div class="card">
+      <h3>Xush kelibsiz! 👋</h3>
+      <p>O‘qishingiz uchun hamma narsa bir joyda. Pastki menyudan kerakli bo‘limni tanlang.</p>
+    </div>
+    <div class="card">
+      <h3>Bugungi reja</h3>
+      <p>Hozircha darslar kiritilmagan. Keyingi darsda jadval qo‘shamiz.</p>
+    </div>
+  </div>
+
+  <!-- 2. JADVAL -->
+  <div id="schedule" class="page">
+    <div class="card">
+      <h3>Dars jadvali 📅</h3>
+      <p>Bu yerda haftalik dars jadvali va auditoriya raqamlari turadi.</p>
+    </div>
+  </div>
+
+  <!-- 3. KUTUBXONA -->
+  <div id="library" class="page">
+    <div class="card">
+      <h3>Elektron kutubxona va Lug‘at 📚</h3>
+      <p>Bu yerda tibbiy atamalar lug‘ati va kitoblar bo‘ladi.</p>
+    </div>
+  </div>
+
+  <!-- 4. TEST -->
+  <div id="tests" class="page">
+    <div class="card">
+      <h3>Test markazi 📝</h3>
+      <p>Anatomiya, Fiziologiya va Biokimyo fanlaridan testlar shu yerda bo‘ladi.</p>
+    </div>
+  </div>
+
+  <!-- 5. PROFIL -->
+  <div id="profile" class="page">
+    <div class="card">
+      <h3>Shaxsiy kabinet 👤</h3>
+      <p>Talaba ismi, kursi, guruhi va sozlamalar shu yerda joylashadi.</p>
+    </div>
+  </div>
+
+  <!-- PASTKI NAVIGATSIYA -->
+  <div class="nav">
+    <button class="active" onclick="och('home', this)">
+      <span class="icon">🏠</span>
+      <span>Bosh sahifa</span>
+    </button>
+    <button onclick="och('schedule', this)">
+      <span class="icon">📅</span>
+      <span>Jadval</span>
+    </button>
+    <button onclick="och('library', this)">
+      <span class="icon">📚</span>
+      <span>Kutubxona</span>
+    </button>
+    <button onclick="och('tests', this)">
+      <span class="icon">📝</span>
+      <span>Test</span>
+    </button>
+    <button onclick="och('profile', this)">
+      <span class="icon">👤</span>
+      <span>Profil</span>
+    </button>
+  </div>
+
+<script>
+    function och(sahifaId, tugma) {
+      // Hamma sahifalarni yashirish
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Hamma tugmalardan ko'k rangni olish
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+
+      // Tanlangan sahifa va tugmani yoqish
+      document.getElementById(sahifaId).classList.add('active');
+      tugma.classList.add('active');
     }
   </script>
+
 </body>
 </html>
