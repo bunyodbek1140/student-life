@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MED STUDENT AI</title>
+  <title>MED STUDENT AI — Hujjatlar yordamchisi</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,13 +11,13 @@
       padding: 0;
     }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #f1f5f9;
       color: #0f172a;
-      padding-bottom: 80px;
+      padding-bottom: 84px;
     }
     .header {
-      background: #1d4ed8;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
       color: #ffffff;
       padding: 16px;
       font-size: 18px;
@@ -27,13 +27,13 @@
       display: block;
       font-size: 12px;
       font-weight: 400;
-      opacity: 0.88;
+      opacity: 0.92;
       margin-top: 2px;
     }
     .page {
       display: none;
       padding: 14px;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
     .page.active {
@@ -48,7 +48,7 @@
     }
     .card h3 {
       font-size: 15px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #1e3a8a;
     }
     .card p {
@@ -56,15 +56,59 @@
       color: #475569;
       line-height: 1.45;
     }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .menu-tile {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .menu-tile:hover,
+    .menu-tile.active {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+    .menu-tile .m-ico {
+      font-size: 17px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .menu-tile .m-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .menu-tile .m-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
     label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       color: #334155;
-      margin-top: 8px;
+      margin-top: 9px;
       margin-bottom: 4px;
     }
-    input {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -72,6 +116,35 @@
       font-size: 14px;
       background: #ffffff;
       color: #0f172a;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .check-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .check-item input[type="checkbox"] {
+      width: auto;
+      margin: 0;
     }
     .btn-primary {
       width: 100%;
@@ -88,104 +161,74 @@
     .btn-primary:hover {
       background: #1e40af;
     }
-    .days {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .day-btn {
-      padding: 7px 11px;
-      border-radius: 8px;
+    .btn-secondary {
+      padding: 9px 12px;
       border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .day-btn.active {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-    .lesson-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
       border-radius: 10px;
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 8px;
-    }
-    .lesson-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .lesson-meta {
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 2px;
-    }
-    .btn-del {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
+      color: #1e3a8a;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    /* Tibbiy lug'at kartochkalari */
-    .term-card {
+    .btn-secondary:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .doc-preview {
+      margin-top: 10px;
       padding: 12px;
       border-radius: 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      margin-bottom: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      white-space: pre-wrap;
     }
-    .term-top {
+    .doc-item {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .term-latin {
-      font-size: 14px;
+    .doc-item-title {
+      font-size: 13px;
       font-weight: 700;
-      color: #1d4ed8;
+      color: #0f172a;
     }
-    .term-tag {
+    .doc-item-meta {
       font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .btn-small {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 11.5px;
       font-weight: 600;
-      background: #dbeafe;
-      color: #1e40af;
-      padding: 2px 8px;
-      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
     }
-    .term-uz {
-      font-size: 13px;
-      font-weight: 600;
-      color: #0f172a;
-      margin-top: 4px;
-    }
-    .term-desc {
-      font-size: 12px;
-      color: #475569;
-      margin-top: 3px;
-      line-height: 1.4;
-    }
     .empty-msg {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #64748b;
       text-align: center;
-      padding: 12px 0;
+      padding: 10px 0;
     }
     .nav {
       position: fixed;
@@ -209,7 +252,7 @@
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      width: 20%;
+      width: 33.3%;
     }
     .nav button .icon {
       font-size: 18px;
@@ -224,274 +267,367 @@
 
   <div class="header">
     MED STUDENT AI
-    <span>Tibbiyot va farmatsiya talabalari yordamchisi</span>
+    <span>Tibbiyot talabalari uchun hujjatlar yordamchisi • Bepul</span>
   </div>
 
-  <!-- 1. BOSH SAHIFA -->
-  <div id="home" class="page active">
+  <!-- 1. HUJJAT TAYYORLASH -->
+  <div id="create" class="page active">
     <div class="card">
-      <h3>Xush kelibsiz, bo‘lajak shifokor! 🩺</h3>
-      <p>O‘qish, dars jadvali, tibbiy atamalar va bilimlarni mustahkamlash uchun yagona bepul muhit.</p>
+      <span class="badge">HUJJAT YORDAMCHISI</span>
+      <h3>Qanday hujjat tayyorlaymiz? 📄</h3>
+      <p>Hujjat turini tanlang, mavzuni kiriting va tayyor matn/hujjat loyihasini shakllantiring.</p>
+
+      <div class="menu-grid" id="docTypesGrid">
+        <button class="menu-tile active" onclick="turTanla('Referat', this)">
+          <span class="m-ico">📚</span>
+          <div class="m-title">Referat</div>
+          <div class="m-sub">To‘liq referat tuzilmasi</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Mustaqil ish', this)">
+          <span class="m-ico">📝</span>
+          <div class="m-title">Mustaqil ish</div>
+          <div class="m-sub">Mavzu bo‘yicha ish</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Taqdimot (PPTX)', this)">
+          <span class="m-ico">📊</span>
+          <div class="m-title">Prezentatsiya</div>
+          <div class="m-sub">Slaydlar matni va rejasi</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Konspekt', this)">
+          <span class="m-ico">📖</span>
+          <div class="m-title">Konspekt</div>
+          <div class="m-sub">Qisqa va tushunarli qayd</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Ma’ruza', this)">
+          <span class="m-ico">🩺</span>
+          <div class="m-title">Ma’ruza</div>
+          <div class="m-sub">Mavzuni batafsil yoritish</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Amaliy ish', this)">
+          <span class="m-ico">🧪</span>
+          <div class="m-title">Amaliy ish</div>
+          <div class="m-sub">Topshiriq hujjati</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Kurs ishi', this)">
+          <span class="m-ico">📑</span>
+          <div class="m-title">Kurs ishi</div>
+          <div class="m-sub">Reja va asosiy bo‘limlar</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Jadval', this)">
+          <span class="m-ico">📋</span>
+          <div class="m-title">Jadval</div>
+          <div class="m-sub">Ma’lumotlarni jadvalga solish</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Tarjima', this)">
+          <span class="m-ico">🌍</span>
+          <div class="m-title">Tarjima</div>
+          <div class="m-sub">Tibbiy matn tarjimasi</div>
+        </button>
+        <button class="menu-tile" onclick="turTanla('Xulosa va manbalar', this)">
+          <span class="m-ico">🔍</span>
+          <div class="m-title">Xulosa va manbalar</div>
+          <div class="m-sub">Xulosa va adabiyotlar</div>
+        </button>
+      </div>
     </div>
+
     <div class="card">
-      <h3>Bugungi reja (<span id="homeDayLabel">Dushanba</span>)</h3>
-      <div id="homeLessons"></div>
+      <h3>Hujjat parametrlarini kiriting</h3>
+
+      <label for="docTopic">Mavzu yoki matn</label>
+      <input type="text" id="docTopic" placeholder="Masalan: Yurak-qon tomir tizimi anatomiyasi" />
+
+      <div class="row-2">
+        <div>
+          <label for="docPages">Sahifa / Slayd soni</label>
+          <select id="docPages">
+            <option value="5 sahifa / slayd">5 sahifa / slayd</option>
+            <option value="10 sahifa / slayd" selected>10 sahifa / slayd</option>
+            <option value="15 sahifa / slayd">15 sahifa / slayd</option>
+            <option value="20 sahifa / slayd">20 sahifa / slayd</option>
+            <option value="30 slayd">30 slayd</option>
+          </select>
+        </div>
+        <div>
+          <label for="docLang">Til</label>
+          <select id="docLang">
+            <option value="O‘zbek tili" selected>O‘zbek tili</option>
+            <option value="Rus tili">Rus tili</option>
+            <option value="Ingliz tili">Ingliz tili</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="docFormat">Format</label>
+      <select id="docFormat">
+        <option value="DOCX (Word)" selected>DOCX (Word)</option>
+        <option value="PDF">PDF</option>
+        <option value="PPTX (PowerPoint)">PPTX (PowerPoint)</option>
+      </select>
+
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" id="incTables" checked />
+          <span>Jadvallar qo‘shish</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="incImages" checked />
+          <span>Rasmlar / sxemalar</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="incRefs" checked />
+          <span>Adabiyotlar ro‘yxati</span>
+        </label>
+      </div>
+
+      <button class="btn-primary" onclick="hujjatTayyorla()">Hujjatni tayyorlash</button>
+
+      <div id="previewSection" style="display: none; margin-top: 12px;">
+        <label for="docOutput">Tayyorlangan hujjat matni (tahrirlash mumkin)</label>
+        <textarea id="docOutput"></textarea>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="matnniNusxala()">Matnni nusxalash</button>
+          <button class="btn-secondary" onclick="faylYuklabOl()">Fayl (.txt/.html) yuklash</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 2. JADVAL -->
-  <div id="schedule" class="page">
+  <!-- 2. TAHRIR VA TARJIMA -->
+  <div id="edit" class="page">
     <div class="card">
-      <h3>Hafta kunini tanlang</h3>
-      <div class="days" id="daysBar"></div>
-      <div id="scheduleList"></div>
-    </div>
+      <h3>✍️ Matn tahriri va 🌍 Tarjima</h3>
+      <p>Imlo tartibi, struktura va foydalanilgan adabiyotlar ro‘yxatini shakllantirish uchun matn kiriting.</p>
 
-    <div class="card">
-      <h3>Yangi dars qo‘shish</h3>
-      <label for="fanInput">Fan nomi</label>
-      <input type="text" id="fanInput" placeholder="Masalan: Anatomiya" />
+      <label for="editMode">Amal turi</label>
+      <select id="editMode">
+        <option value="tahrir">Matnni tartiblash va tahrirlash</option>
+        <option value="xulosa">Qisqa xulosa va adabiyotlar qo‘shish</option>
+        <option value="tarjima">Hujjat / matn tarjima shabloni</option>
+      </select>
 
-      <label for="vaqtInput">Vaqti</label>
-      <input type="text" id="vaqtInput" placeholder="Masalan: 09:00 - 10:20" />
+      <label for="editInput">Matn</label>
+      <textarea id="editInput" placeholder="Tayyorlamoqchi yoki tahrirlamoqchi bo‘lgan matnni kiriting..."></textarea>
 
-      <label for="xonaInput">Auditoriya / Joy</label>
-      <input type="text" id="xonaInput" placeholder="Masalan: 302-xona" />
-
-      <button class="btn-primary" onclick="darsQoshish()">Darsni saqlash</button>
+      <button class="btn-primary" onclick="tahrirBajar()">Amalni bajarish</button>
+      <div id="editResult" class="doc-preview" style="display: none;"></div>
     </div>
   </div>
 
-  <!-- 3. LUG'AT / KUTUBXONA -->
-  <div id="library" class="page">
+  <!-- 3. SAQLANGAN HUJJATLAR -->
+  <div id="saved" class="page">
     <div class="card">
-      <h3>Tibbiy lug‘at va terminlar 💊</h3>
-      <p>Lotincha, o‘zbekcha va inglizcha atamalarni qidiring.</p>
-      <label for="searchTerm">Atama qidirish</label>
-      <input type="text" id="searchTerm" oninput="lugatChizish()" placeholder="Masalan: Cor, Hepar, ren, yurak..." />
-    </div>
-    <div class="card">
-      <h3>Atamalar ro‘yxati</h3>
-      <div id="dictionaryList"></div>
+      <h3>📁 Saqlangan hujjatlar</h3>
+      <p>Siz tayyorlagan hujjat loyihalari qurilmangizda saqlanadi.</p>
+      <div id="savedDocsList" style="margin-top: 10px;"></div>
     </div>
   </div>
 
-  <!-- 4. TEST -->
-  <div id="tests" class="page">
-    <div class="card">
-      <h3>Bilimni mustahkamlash 🧠</h3>
-      <p>Keyingi darsda Anatomiya va Tibbiy terminlardan interaktiv test qo‘shamiz.</p>
-    </div>
-  </div>
-
-  <!-- 5. PROFIL -->
-  <div id="profile" class="page">
-    <div class="card">
-      <h3>Talaba profili 👤</h3>
-      <p>Yo‘nalish: Tibbiyot va farmatsiya • Rejim: Bepul platforma.</p>
-    </div>
-  </div>
-
-  <!-- PASTKI NAVIGATSIYA -->
+  <!-- PASTKI 3 TA NAVIGATSIYA -->
   <div class="nav">
-    <button class="active" onclick="och('home', this)">
-      <span class="icon">🏠</span>
-      <span>Bosh sahifa</span>
+    <button class="active" onclick="sahifaOch('create', this)">
+      <span class="icon">📄</span>
+      <span>Hujjat</span>
     </button>
-    <button onclick="och('schedule', this)">
-      <span class="icon">📅</span>
-      <span>Jadval</span>
+    <button onclick="sahifaOch('edit', this)">
+      <span class="icon">✍️</span>
+      <span>Tahrir/Tarjima</span>
     </button>
-    <button onclick="och('library', this)">
-      <span class="icon">💊</span>
-      <span>Lug‘at</span>
-    </button>
-    <button onclick="och('tests', this)">
-      <span class="icon">🧠</span>
-      <span>Test</span>
-    </button>
-    <button onclick="och('profile', this)">
-      <span class="icon">👤</span>
-      <span>Profil</span>
+    <button onclick="sahifaOch('saved', this)">
+      <span class="icon">📁</span>
+      <span>Saqlangan</span>
     </button>
   </div>
 
   <script>
-    const KUNLAR = ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
-    let tanlanganKun = 'Dushanba';
+    let tanlanganTur = 'Referat';
 
-    const LUGAT = [
-      {
-        latin: 'Cor (cordis)',
-        uz: 'Yurak (heart)',
-        tag: 'Anatomiya',
-        desc: 'Qon aylanish tizimining markaziy mushak a’zosi.'
-      },
-      {
-        latin: 'Hepar (hepatis)',
-        uz: 'Jigar (liver)',
-        tag: 'Anatomiya',
-        desc: 'Moddalar almashinuvi va zararsizlantirishda ishtirok etuvchi eng yirik bez.'
-      },
-      {
-        latin: 'Ren (renis) / Nephros',
-        uz: 'Buyrak (kidney)',
-        tag: 'Anatomiya',
-        desc: 'Qonni filtrlaydigan va siydik hosil qiladigan juft a’zo.'
-      },
-      {
-        latin: 'Pulmo (pulmonis)',
-        uz: 'O‘pka (lung)',
-        tag: 'Anatomiya',
-        desc: 'Gaz almashinuvini amalga oshiruvchi nafas olish a’zosi.'
-      },
-      {
-        latin: 'Cephalalgia',
-        uz: 'Bosh og‘rig‘i (headache)',
-        tag: 'Klinika',
-        desc: 'Bosh sohasidagi og‘riq hissi (lotincha cephale — bosh, algos — og‘riq).'
-      },
-      {
-        latin: 'Tachycardia',
-        uz: 'Taxikardiya (tachycardia)',
-        tag: 'Kardiologiya',
-        desc: 'Yurak qisqarishlari sonining tezlashishi.'
-      }
-    ];
+    function sahifaOch(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (id === 'saved') saqlanganlarniChiz();
+    }
 
-    function darslarniOl() {
+    function turTanla(tur, btn) {
+      tanlanganTur = tur;
+      document.querySelectorAll('#docTypesGrid .menu-tile').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function hujjatOl() {
       try {
-        return JSON.parse(localStorage.getItem('student_life_jadval')) || [];
+        return JSON.parse(localStorage.getItem('med_docs_list')) || [];
       } catch (e) {
         return [];
       }
     }
 
-    function darslarniSaqla(royxat) {
-      localStorage.setItem('student_life_jadval', JSON.stringify(royxat));
+    function hujjatSaqla(item) {
+      const list = hujjatOl();
+      list.unshift(item);
+      localStorage.setItem('med_docs_list', JSON.stringify(list));
     }
 
-    function och(sahifaId, tugma) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById(sahifaId).classList.add('active');
-      tugma.classList.add('active');
-      chizish();
-      lugatChizish();
-    }
+    function hujjatTayyorla() {
+      const mavzu = (document.getElementById('docTopic').value || '').trim() || 'Tibbiy mavzu';
+      const hajm = document.getElementById('docPages').value;
+      const til = document.getElementById('docLang').value;
+      const format = document.getElementById('docFormat').value;
+      const jadval = document.getElementById('incTables').checked;
+      const rasm = document.getElementById('incImages').checked;
+      const adabiyot = document.getElementById('incRefs').checked;
 
-    function kunTanla(kun) {
-      tanlanganKun = kun;
-      chizish();
-    }
+      let matn = `HUJJAT TURI: ${tanlanganTur}
+`;
+      matn += `MAVZU: ${mavzu}
+`;
+      matn += `FORMAT: ${format} | HAJM: ${hajm} | TIL: ${til}
+`;
+      matn += `----------------------------------------
 
-    function darsQoshish() {
-      const fan = document.getElementById('fanInput').value.trim();
-      const vaqt = document.getElementById('vaqtInput').value.trim();
-      const xona = document.getElementById('xonaInput').value.trim();
+`;
+      matn += `1. KIRISH
+`;
+      matn += `"${mavzu}" mavzusi tibbiyot ta’limida nazariy va amaliy jihatdan muhim ahamiyatga ega. Ushbu ${tanlanganTur.toLowerCase()}da asosiy tushunchalar, tuzilishi/jarayonlari va o‘quv xulosalari tartibli bayon etiladi.
 
-      if (!fan) {
-        alert('Iltimos, fan nomini kiriting.');
-        return;
+`;
+      matn += `2. ASOSIY QISM
+`;
+      matn += `• Mavzuning umumiy tavsifi va asosiy atamalar
+`;
+      matn += `• Morfologik / fiziologik yoki amaliy jihatlar
+`;
+      matn += `• O‘quv jarayonida e’tibor qaratiladigan jihatlar
+
+`;
+
+      if (jadval) {
+        matn += `3. TAQQOSLASH / TUZILMA JADVALI
+`;
+        matn += `| Bo‘lim | Asosiy mazmun | O‘quv ahamiyati |
+`;
+        matn += `| 1 | Nazariy asos | Tayanch bilimlar |
+`;
+        matn += `| 2 | Amaliy qism | Ko‘nikmalarni mustahkamlash |
+
+`;
       }
 
-      const darslar = darslarniOl();
-      darslar.push({
+      if (rasm) {
+        matn += `RASMLAR VA SXEMALAR REJASI
+`;
+        matn += `• 1-sxema: ${mavzu} bo‘yicha umumiy tuzilma/jarayon sxemasi
+`;
+        matn += `• 2-rasm: Asosiy elementlarning o‘zaro bog‘liqligi
+
+`;
+      }
+
+      matn += `XULOSA
+`;
+      matn += `"${mavzu}" mavzusi bo‘yicha o‘rganilgan ma’lumotlar talabaning fan yuzasidan tizimli bilim olishiga xizmat qiladi.
+`;
+
+      if (adabiyot) {
+        matn += `
+FOYDALANILGAN ADABIYOTLAR
+`;
+        matn += `1. Tegishli tibbiy darslik va o‘quv qo‘llanmalar
+`;
+        matn += `2. Kafedra ma’ruza matnlari va uslubiy ko‘rsatmalar
+`;
+      }
+
+      document.getElementById('previewSection').style.display = 'block';
+      document.getElementById('docOutput').value = matn;
+
+      hujjatSaqla({
         id: Date.now(),
-        kun: tanlanganKun,
-        fan: fan,
-        vaqt: vaqt || 'Vaqt ko‘rsatilmagan',
-        xona: xona || 'Xona ko‘rsatilmagan'
+        tur: tanlanganTur,
+        mavzu: mavzu,
+        format: format,
+        sana: new Date().toLocaleDateString('uz-UZ'),
+        matn: matn
       });
-      darslarniSaqla(darslar);
-
-      document.getElementById('fanInput').value = '';
-      document.getElementById('vaqtInput').value = '';
-      document.getElementById('xonaInput').value = '';
-
-      chizish();
     }
 
-    function darsOchir(id) {
-      const yangi = darslarniOl().filter(d => d.id !== id);
-      darslarniSaqla(yangi);
-      chizish();
+    function matnniNusxala() {
+      const ta = document.getElementById('docOutput');
+      ta.select();
+      document.execCommand('copy');
+      alert('Hujjat matni nusxalandi.');
     }
 
-    function chizish() {
-      const daysBar = document.getElementById('daysBar');
-      daysBar.innerHTML = KUNLAR.map(kun => `
-        <button class="day-btn ${kun === tanlanganKun ? 'active' : ''}" onclick="kunTanla('${kun}')">
-          ${kun}
-        </button>
-      `).join('');
-
-      const barchaDarslar = darslarniOl();
-      const kunDarslari = barchaDarslar.filter(d => d.kun === tanlanganKun);
-
-      const listEl = document.getElementById('scheduleList');
-      if (kunDarslari.length === 0) {
-        listEl.innerHTML = `<div class="empty-msg">${tanlanganKun} kuni uchun hali dars qo‘shilmagan.</div>`;
-      } else {
-        listEl.innerHTML = kunDarslari.map(d => `
-          <div class="lesson-item">
-            <div>
-              <div class="lesson-title">${d.fan}</div>
-              <div class="lesson-meta">🕒 ${d.vaqt} • 📍 ${d.xona}</div>
-            </div>
-            <button class="btn-del" onclick="darsOchir(${d.id})">O‘chirish</button>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('homeDayLabel').textContent = tanlanganKun;
-      const homeEl = document.getElementById('homeLessons');
-      if (kunDarslari.length === 0) {
-        homeEl.innerHTML = `<p>${tanlanganKun} uchun darslar yo‘q. Jadval bo‘limidan qo‘shing.</p>`;
-      } else {
-        homeEl.innerHTML = kunDarslari.map(d => `
-          <div class="lesson-item">
-            <div>
-              <div class="lesson-title">${d.fan}</div>
-              <div class="lesson-meta">🕒 ${d.vaqt} • 📍 ${d.xona}</div>
-            </div>
-          </div>
-        `).join('');
-      }
+    function faylYuklabOl() {
+      const matn = document.getElementById('docOutput').value;
+      const mavzu = (document.getElementById('docTopic').value || 'hujjat').trim().replace(/\s+/g, '_');
+      const blob = new Blob([matn], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${mavzu}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    function lugatChizish() {
-      const input = document.getElementById('searchTerm');
-      const q = input ? input.value.trim().toLowerCase() : '';
-      const list = document.getElementById('dictionaryList');
-      if (!list) return;
-
-      const topilgan = LUGAT.filter(item =>
-        item.latin.toLowerCase().includes(q) ||
-        item.uz.toLowerCase().includes(q) ||
-        item.tag.toLowerCase().includes(q) ||
-        item.desc.toLowerCase().includes(q)
-      );
-
-      if (topilgan.length === 0) {
-        list.innerHTML = `<div class="empty-msg">Bunday atama topilmadi.</div>`;
+    function tahrirBajar() {
+      const mode = document.getElementById('editMode').value;
+      const raw = (document.getElementById('editInput').value || '').trim();
+      const box = document.getElementById('editResult');
+      if (!raw) {
+        box.style.display = 'block';
+        box.textContent = 'Iltimos, avval matn kiriting.';
         return;
       }
 
-      list.innerHTML = topilgan.map(item => `
-        <div class="term-card">
-          <div class="term-top">
-            <div class="term-latin">${item.latin}</div>
-            <span class="term-tag">${item.tag}</span>
+      const tozalangan = raw.replace(/\s+/g, ' ').trim();
+      let out = '';
+      if (mode === 'tahrir') {
+        out = `TAHRIRLANGAN MATN:
+${tozalangan}`;
+      } else if (mode === 'xulosa') {
+        out = `QISQA XULOSA:
+${tozalangan}
+
+FOYDALANILGAN ADABIYOTLAR:
+1. O‘quv adabiyotlari va ma’ruza materiallari`;
+      } else {
+        out = `TARJIMA UCHUN TAYYOR MATN:
+${tozalangan}`;
+      }
+      box.style.display = 'block';
+      box.textContent = out;
+    }
+
+    function saqlanganlarniChiz() {
+      const list = hujjatOl();
+      const box = document.getElementById('savedDocsList');
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-msg">Hali saqlangan hujjatlar yo‘q.</div>';
+        return;
+      }
+      box.innerHTML = list.map((d, idx) => `
+        <div class="doc-item">
+          <div>
+            <div class="doc-item-title">${d.mavzu}</div>
+            <div class="doc-item-meta">${d.tur} • ${d.format} • ${d.sana}</div>
           </div>
-          <div class="term-uz">${item.uz}</div>
-          <div class="term-desc">${item.desc}</div>
+          <button class="btn-small" onclick="saqlanganOch(${idx})">Ochish</button>
         </div>
       `).join('');
     }
 
-    chizish();
-    lugatChizish();
+    function saqlanganOch(idx) {
+      const list = hujjatOl();
+      const item = list[idx];
+      if (!item) return;
+      sahifaOch('create', document.querySelectorAll('.nav button')[0]);
+      document.getElementById('docTopic').value = item.mavzu;
+      document.getElementById('previewSection').style.display = 'block';
+      document.getElementById('docOutput').value = item.matn;
+    }
   </script>
 
 </body>
